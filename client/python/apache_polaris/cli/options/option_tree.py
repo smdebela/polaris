@@ -77,6 +77,7 @@ class Option:
     input_metavar: Optional[str] = None
     args: List[Argument] = field(default_factory=list)
     children: List["Option"] = field(default_factory=list)
+    epilog: Optional[str] = None
 
 
 class OptionTree:
@@ -1480,6 +1481,27 @@ class OptionTree:
         )
 
     @staticmethod
+    def _completion_option() -> Option:
+        return Option(
+            Commands.COMPLETION,
+            hint="generate shell completion scripts",
+            children=[
+                Option(Subcommands.BASH, hint="generate a Bash completion script"),
+                Option(Subcommands.ZSH, hint="generate a Zsh completion script"),
+                Option(Subcommands.FISH, hint="generate a Fish completion script"),
+                Option(
+                    Subcommands.POWERSHELL,
+                    hint="generate a PowerShell completion script",
+                ),
+            ],
+            epilog="""Enable completion in the current session:
+  Bash:        source <(polaris completion bash)
+  Zsh:         source <(polaris completion zsh)  # after compinit
+  Fish:        polaris completion fish | source
+  PowerShell:  polaris completion powershell | Out-String | Invoke-Expression""",
+        )
+
+    @staticmethod
     def get_tree() -> List[Option]:
         return [
             OptionTree._catalogs_option(),
@@ -1496,4 +1518,5 @@ class OptionTree:
             OptionTree._generic_tables_option(),
             OptionTree._find_option(),
             OptionTree._repl_option(),
+            OptionTree._completion_option(),
         ]

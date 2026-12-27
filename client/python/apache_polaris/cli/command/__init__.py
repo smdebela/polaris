@@ -195,6 +195,12 @@ class Command(ABC):
                 remove_properties=remove_properties,
                 page_size=page_size,
             )
+        elif options.command == Commands.COMPLETION:
+            from apache_polaris.cli.command.completion import CompletionCommand
+
+            command = CompletionCommand(
+                options_get(f"{Commands.COMPLETION}_subcommand")
+            )
         elif options.command == Commands.PROFILES:
             from apache_polaris.cli.command.profiles import ProfilesCommand
 

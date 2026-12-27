@@ -25,7 +25,7 @@ from apache_polaris.cli.exceptions import CliError
 from apache_polaris.cli.options.option_tree import OptionTree, Option, Argument
 
 
-class PolarisHelpFormatter(argparse.HelpFormatter):
+class PolarisHelpFormatter(argparse.RawDescriptionHelpFormatter):
     def __init__(self, prog: str) -> None:
         super().__init__(prog, max_help_position=100)
 
@@ -198,6 +198,7 @@ class Parser(object):
                 option_parser = subparser_container.add_parser(
                     option.name,
                     help=option.hint,
+                    epilog=option.epilog,
                     parents=[hidden_base_parser],
                     prog=current_path,
                     usage=" ".join(usage_parts),

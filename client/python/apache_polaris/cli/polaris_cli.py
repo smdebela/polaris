@@ -33,6 +33,7 @@ from apache_polaris.cli.options.parser import Parser
 from apache_polaris.sdk.catalog.exceptions import ApiException as CatalogApiException
 from apache_polaris.sdk.management import PolarisDefaultApi
 from apache_polaris.sdk.management.exceptions import ApiException
+from apache_polaris.cli.command.completion import CompletionCommand
 from apache_polaris.cli.command.profiles import ProfilesCommand
 from apache_polaris.cli.log_sanitizer import (
     safe_sanitize_body_for_log,
@@ -67,9 +68,9 @@ class PolarisCli:
             return
         try:
             options = Parser.parse(args)
-            if options.command == Commands.PROFILES:
+            if options.command in {Commands.PROFILES, Commands.COMPLETION}:
                 command = Command.from_options(options)
-                command = cast(ProfilesCommand, command)
+                command = cast(ProfilesCommand | CompletionCommand, command)
                 command.execute()
             else:
                 if options.debug:

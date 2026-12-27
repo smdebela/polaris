@@ -107,6 +107,7 @@ class Commands:
     GENERIC_TABLES = "generic-tables"
     FIND = "find"
     REPL = "repl"
+    COMPLETION = "completion"
 
 
 class Subcommands:
@@ -136,6 +137,10 @@ class Subcommands:
     EXPORT = "export"
     SUMMARIZE = "summarize"
     REGISTER = "register"
+    BASH = "bash"
+    ZSH = "zsh"
+    FISH = "fish"
+    POWERSHELL = "powershell"
 
 
 class Actions:

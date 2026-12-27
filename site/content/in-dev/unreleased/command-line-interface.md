@@ -76,6 +76,7 @@ Global Options:
 12. views
 13. generic-tables
 14. repl
+15. completion
 
 Each _command_ supports several _subcommands_, and some _subcommands_ have _actions_ that come after the subcommand in turn. Finally, _arguments_ follow to form a full invocation. Within a set of named arguments at the end of an invocation ordering is generally not important. Many invocations also have a required positional argument of the type that the _command_ refers to. Again, the ordering of this positional argument relative to named arguments is not important.
 
@@ -96,6 +97,42 @@ polaris views list --catalog my_catalog --namespace ns1
 polaris generic-tables list --catalog my_catalog --namespace ns1
 polaris repl
 ```
+
+### Shell completion
+
+Run `polaris completion --help` to see the supported shells. With `polaris` on
+your `PATH`, run the command for your shell to enable completion in the current session.
+
+**Bash**
+
+```bash
+source <(polaris completion bash)
+```
+
+**Zsh**
+
+If your configuration does not already initialize completion, run
+`autoload -Uz compinit && compinit` first.
+
+```zsh
+source <(polaris completion zsh)
+```
+
+**Fish**
+
+```fish
+polaris completion fish | source
+```
+
+**PowerShell**
+
+```powershell
+polaris completion powershell | Out-String | Invoke-Expression
+```
+
+For future sessions, add the corresponding command to `~/.bashrc`, `~/.zshrc`,
+`~/.config/fish/config.fish`, or the PowerShell script at `$PROFILE`. Make sure
+`polaris` is available when the startup script runs.
 
 ### Authentication
 
